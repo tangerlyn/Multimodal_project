@@ -1,4 +1,4 @@
-# H-SFT: training Qwen3-VL-4B-Instruct on its own correct solutions (MMMU)
+# H-SFT: training Qwen3-VL-4B-Instruct (MMMU)
 
 Team 1 (1팀), Multimodal Deep Learning, Fall 2026: 김규린, 김재형, 박건우, 서정우
 
