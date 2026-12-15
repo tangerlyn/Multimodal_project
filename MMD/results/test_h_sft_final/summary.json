@@ -1,0 +1,236 @@
+{
+  "raw": "outputs/test_h_sft_final.jsonl",
+  "raw_sha256": "6a5fbb864cb02566d35787e43a46e88bcb9afbed0873c43b18c9cfc108999193",
+  "fallback_file": "outputs/test_h_sft_final.fallback.jsonl",
+  "parser": {
+    "source": "MMMU-Benchmark/MMMU @ 268471d0d488258990025331c7528359c324aa25 mmmu/utils/eval_utils.py",
+    "sha256": "cc1a89b4a27f697702d340bc6a7578b5237135754ddaa9ef105239a3d9847367",
+    "change": "random guess on parse failure -> no answer (wrong)"
+  },
+  "n": 10500,
+  "strict": {
+    "correct": 6455,
+    "micro_acc": 61.476190476190474,
+    "macro_acc": 62.47113990803584,
+    "parse_failed": 87
+  },
+  "pipeline": {
+    "correct": 6681,
+    "micro_acc": 63.628571428571426,
+    "macro_acc": 64.66490453225207,
+    "parse_failed": 58,
+    "methods": {
+      "answer_line": 9740,
+      "fallback+none": 57,
+      "fallback_letter": 605,
+      "official": 47,
+      "fallback+official": 23,
+      "fallback+answer_line": 27,
+      "none": 1
+    },
+    "fallback_items": 712,
+    "fallback_gain": 137,
+    "fallback_loss": 107,
+    "explicit_answer_gain": 307,
+    "explicit_answer_loss": 111
+  },
+  "delta_vs_official_pp": {
+    "strict": -5.923809523809531,
+    "pipeline": -3.7714285714285793
+  },
+  "generation": {
+    "truncated": 677,
+    "loops": 381,
+    "mean_chars": 11784.852476190475,
+    "median_chars": 1987.0,
+    "answer_only": 0
+  },
+  "by_discipline": {
+    "Art & Design": {
+      "n": 1163,
+      "strict_correct": 679,
+      "pipeline_correct": 710,
+      "strict_acc": 58.38349097162511,
+      "pipeline_acc": 61.049011177987964,
+      "truncated": 98,
+      "loops": 74,
+      "mean_chars": 12491.092863284608
+    },
+    "Business": {
+      "n": 1428,
+      "strict_correct": 1041,
+      "pipeline_correct": 1085,
+      "strict_acc": 72.89915966386555,
+      "pipeline_acc": 75.98039215686275,
+      "truncated": 36,
+      "loops": 20,
+      "mean_chars": 6329.96218487395
+    },
+    "Science": {
+      "n": 2426,
+      "strict_correct": 1437,
+      "pipeline_correct": 1480,
+      "strict_acc": 59.23330585325639,
+      "pipeline_acc": 61.00577081615828,
+      "truncated": 91,
+      "loops": 67,
+      "mean_chars": 8818.854492992581
+    },
+    "Health & Medicine": {
+      "n": 1752,
+      "strict_correct": 1118,
+      "pipeline_correct": 1139,
+      "strict_acc": 63.81278538812786,
+      "pipeline_acc": 65.01141552511416,
+      "truncated": 36,
+      "loops": 17,
+      "mean_chars": 4746.426369863014
+    },
+    "Humanities & Social Science": {
+      "n": 947,
+      "strict_correct": 683,
+      "pipeline_correct": 699,
+      "strict_acc": 72.12249208025344,
+      "pipeline_acc": 73.81203801478352,
+      "truncated": 1,
+      "loops": 0,
+      "mean_chars": 1966.533262935586
+    },
+    "Tech & Engineering": {
+      "n": 2784,
+      "strict_correct": 1497,
+      "pipeline_correct": 1568,
+      "strict_acc": 53.77155172413793,
+      "pipeline_acc": 56.32183908045977,
+      "truncated": 415,
+      "loops": 203,
+      "mean_chars": 24641.53627873563
+    }
+  },
+  "by_question_type": {
+    "multiple-choice": {
+      "n": 9873,
+      "strict_correct": 6245,
+      "pipeline_correct": 6446,
+      "strict_acc": 63.253317127519495,
+      "pipeline_acc": 65.28917249063102,
+      "truncated": 648,
+      "loops": 361,
+      "mean_chars": 11930.440899422669
+    },
+    "open": {
+      "n": 627,
+      "strict_correct": 210,
+      "pipeline_correct": 235,
+      "strict_acc": 33.49282296650718,
+      "pipeline_acc": 37.48006379585327,
+      "truncated": 29,
+      "loops": 20,
+      "mean_chars": 9492.357256778309
+    }
+  },
+  "by_response_group": {
+    "answer_only": {
+      "n": 0,
+      "strict_correct": 0,
+      "pipeline_correct": 0,
+      "strict_acc": NaN,
+      "pipeline_acc": NaN,
+      "truncated": 0,
+      "loops": 0,
+      "mean_chars": NaN
+    },
+    "reasoned": {
+      "n": 9823,
+      "strict_correct": 6279,
+      "pipeline_correct": 6473,
+      "strict_acc": 63.92140893820625,
+      "pipeline_acc": 65.8963656724015,
+      "truncated": 0,
+      "loops": 0,
+      "mean_chars": 5392.9481828362
+    },
+    "truncated": {
+      "n": 677,
+      "strict_correct": 176,
+      "pipeline_correct": 208,
+      "strict_acc": 25.997045790251107,
+      "pipeline_acc": 30.72378138847858,
+      "truncated": 677,
+      "loops": 381,
+      "mean_chars": 104528.83456425407
+    }
+  },
+  "by_num_images": {
+    "1": {
+      "n": 9702,
+      "strict_correct": 6048,
+      "pipeline_correct": 6248,
+      "strict_acc": 62.33766233766234,
+      "pipeline_acc": 64.39909297052154,
+      "truncated": 603,
+      "loops": 330,
+      "mean_chars": 11584.083591012162
+    },
+    "2": {
+      "n": 409,
+      "strict_correct": 241,
+      "pipeline_correct": 255,
+      "strict_acc": 58.924205378973106,
+      "pipeline_acc": 62.34718826405868,
+      "truncated": 31,
+      "loops": 20,
+      "mean_chars": 11247.60880195599
+    },
+    "3": {
+      "n": 67,
+      "strict_correct": 37,
+      "pipeline_correct": 43,
+      "strict_acc": 55.223880597014926,
+      "pipeline_acc": 64.17910447761194,
+      "truncated": 7,
+      "loops": 3,
+      "mean_chars": 14954.23880597015
+    },
+    "4": {
+      "n": 202,
+      "strict_correct": 85,
+      "pipeline_correct": 85,
+      "strict_acc": 42.07920792079208,
+      "pipeline_acc": 42.07920792079208,
+      "truncated": 23,
+      "loops": 20,
+      "mean_chars": 17466.351485148516
+    },
+    "5": {
+      "n": 110,
+      "strict_correct": 37,
+      "pipeline_correct": 44,
+      "strict_acc": 33.63636363636363,
+      "pipeline_acc": 40.0,
+      "truncated": 13,
+      "loops": 8,
+      "mean_chars": 19897.590909090908
+    },
+    "6": {
+      "n": 8,
+      "strict_correct": 5,
+      "pipeline_correct": 4,
+      "strict_acc": 62.5,
+      "pipeline_acc": 50.0,
+      "truncated": 0,
+      "loops": 0,
+      "mean_chars": 3656.25
+    },
+    "7": {
+      "n": 2,
+      "strict_correct": 2,
+      "pipeline_correct": 2,
+      "strict_acc": 100.0,
+      "pipeline_acc": 100.0,
+      "truncated": 0,
+      "loops": 0,
+      "mean_chars": 1889
+    }
+  }
+}

@@ -37,20 +37,34 @@ seed changed.
 ¹ The per-item files of the vision retry are not in the repository. Before retry: [base](MMD/results/prov_base_s3407)
 51.33, [H-SFT](MMD/results/prov_h_sft_s3407) 52.95.
 
-### MMMU test (10,500 items, H-SFT, no retry)
+### MMMU test (10,500 items, single run, no retry)
 
-**63.63** (Strict 61.48, 677 truncated). By discipline: Business 75.98, Humanities & Social Science 73.81, Health &
-Medicine 65.01, Art & Design 61.05, Science 61.01, Tech & Engineering 56.32. Scored locally with the answers included in
-the Hugging Face `MMMU/MMMU` test split; the base model was not run on test, and the output files are not in the
-repository. `bash run.sh submission NAME` also writes the answer file for the official MMMU evaluation server.
+| | Base | H-SFT |
+|---|---|---|
+| Pipeline ([base](MMD/results/test_base_s3407), [H-SFT](MMD/results/test_h_sft_final)) | 63.03 | **63.63** (+0.60, p = 0.13) |
+| Strict | 60.51 | **61.48** (p = 0.025) |
+| Truncated answers | 1,293 | **677** |
+| Business | 75.28 | 75.98 |
+| Humanities & Social Science | 74.23 | 73.81 |
+| Health & Medicine | 64.50 | 65.01 |
+| Art & Design | 62.42 | 61.05 |
+| Science | 59.85 | 61.01 |
+| Tech & Engineering | 55.03 | 56.32 |
+
+No discipline difference is significant (p ≥ 0.15). Scored locally with the answers included in the Hugging Face
+`MMMU/MMMU` test split. The repository holds the summaries and per-subject scores of both runs; the per-item files
+are not included. `bash run.sh submission NAME` also writes the answer file for the official MMMU evaluation server.
 
 ### What H-SFT changes
 
 - **Truncation, not accuracy.** On MMMU val the accuracy difference is within run-to-run noise (McNemar p = 0.67), but
-  truncated answers drop in all three evaluations (88 → 47, 191 → 114, 174 → 91; p < 0.001 each). On the 793 items
-  that both models finish, accuracy is the same (68.7 vs 68.9). H-SFT gains by finishing its reasoning.
-- **Engineering subjects** rise from 47.3% to 53.0% over the three evaluations (p = 0.008); Tech & Engineering is still
-  the weakest discipline on MMMU test.
+  truncated answers drop in every evaluation (val 88 → 47, MMMU-Pro 191 → 114 and 174 → 91, test 1,293 → 677;
+  p < 0.001 each). On the items that both models finish, accuracy is the same (val, 793 items: 68.7 vs 68.9; test,
+  8,989 items: 67.89 vs 67.92). H-SFT gains by finishing its reasoning: on test, the 834 items that only H-SFT
+  finishes go from 32.3% to 44.1%, and the 218 that only Base finishes go from 48.2% to 28.4%.
+- **Engineering subjects** rise from 47.3% to 53.0% over val and the two MMMU-Pro sets (p = 0.008). On MMMU test the
+  same four subjects move from 52.2% to 53.7% (1,694 items, p = 0.25); all four evaluations together, 51.0% to 53.5%
+  (p = 0.016). Tech & Engineering is still the weakest discipline on MMMU test.
 
 ![Truncated answers per evaluation, and correct answers on the 88 MMMU val items that Base truncates](docs/figures/truncation.png)
 
